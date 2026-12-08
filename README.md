@@ -12,9 +12,23 @@ Sito per pianificare armi, armature e gioielli di **Monster Hunter Tri** (Wii, v
 - **Il mio set** (`docs/mio-set.html`): scegli liberamente armi e pezzi d'armatura e ottieni il totale dei materiali da raccogliere, per mostro e rank. Le armi seguono il percorso più breve. Se vuoi, parte dalle armi che hai spuntato nell'albero e salta i pezzi spuntati in Armature. Per i pezzi d'armatura scelti mostra difesa, spazi e somma delle abilità. Si possono aggiungere anche gioielli, con la quantità.
 - **Ricerca abilità** (`docs/abilita.html`, dentro Il mio set): scegli le abilità da attivare e trova i set d'armatura possibili, con spazi dell'arma, talismano e gioielli, sullo stile di Athena's ASS. I risultati, al massimo 100 per ordinamento, si ordinano per meno materiali, per drop più facili (stima dalle probabilità di intaglio, cattura, rottura e ricompensa) o per difesa, e si aggiungono a Il mio set con un tocco.
 
+- **Carica il tuo salvataggio** (in cima a ogni pagina, `docs/salvataggio.js`): scegli il file del salvataggio preso da Dolphin (`Apri cartella dei salvataggi Wii` → `nocopy` → `data00`) e il sito spunta da solo armi, armature e gioielli che hai nella cassa, sostituendo le spunte presenti. I materiali nella cassa e nella borsa vengono scalati dai conti dei materiali mancanti (si può disattivare). Il file viene letto nel browser e non viene inviato da nessuna parte. Non si leggono i gioielli già incastonati nelle armature, né il `data.bin` esportato sulla scheda SD, che è cifrato.
+
 Lingue: italiano, inglese, spagnolo, francese e tedesco, con i nomi ufficiali della versione europea.
 
-Le pagine sono statiche e autonome: dati, stili e codice sono dentro ciascun file HTML. Le spunte restano salvate nel browser di chi le usa.
+Le pagine sono statiche: dati, stili e codice sono dentro ciascun file HTML, tranne la lettura del salvataggio, che sta in `docs/salvataggio.js` ed è condivisa da tutte le pagine. Le spunte restano salvate nel browser di chi le usa.
+
+### Formato del salvataggio
+
+Ogni file `dataNN` della cartella `nocopy` è un personaggio (81920 byte, big-endian, con `FILE` all'offset 8 e il nome del cacciatore a 0x4B):
+
+| Offset | Contenuto |
+|---|---|
+| 0x0E8 | Borsa: 24 slot da 4 byte (id oggetto u16, quantità u16) |
+| 0x1C8 | Cassa oggetti: 800 slot da 4 byte (id oggetto u16, quantità u16) |
+| 0xE48 | Cassa equipaggiamento: 800 slot da 12 byte (tipo u8, -, id u16, …) |
+
+Tipi di equipaggiamento: 1 busto, 2 braccia, 3 vita, 4 gambe, 5 testa, 6 talismano, 7 spadone, 8 spada e scudo, 9 martello, 10 lancia, 11 base, 12 canna, 13 elsa, 14 spada lunga, 15 ascia cangiante. Gli id coincidono con quelli dei dati del sito (es. tipo 7 id 1 = `GS:1`). I gioielli sono oggetti con id da 616 a 746.
 
 ## Da dove vengono i dati
 
